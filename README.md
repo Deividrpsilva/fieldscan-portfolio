@@ -45,6 +45,9 @@ Resultados de testes locais; não constituem certificação independente nem gar
 ## Documentação
 
 - **[Manual do usuário — guia de campo](docs/MANUAL_DO_USUARIO.md)** — primeiro acesso, cadastros, campanhas, fotos, exportação e backup.
+- **[Estado atual do projeto](docs/STATUS_ATUAL.md)** — versão 1.1.2+4, validação e fase do beta fechado.
+- [Evolução por etapas](docs/EVOLUCAO_POR_ETAPAS.md) — entregas da primeira versão até a correção mais recente.
+- [Arquitetura e decisões técnicas](docs/ARQUITETURA_E_DECISOES.md) — visão do fluxo offline e escolhas de engenharia.
 - [História do desenvolvimento](docs/HISTORICO_DO_PROJETO.md) — evolução do conceito ao MVP.
 - [Validação e qualidade](docs/VALIDACAO_E_QUALIDADE.md) — evidências, escopo e limitações dos testes.
 - [Roteiro de teste beta](docs/TESTE_BETA.md) — instruções para o primeiro testador externo.
