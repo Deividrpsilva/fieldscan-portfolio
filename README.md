@@ -2,63 +2,70 @@
 
 **Sistema de vistorias de campo offline para linhas de transmissão de energia.**
 
-Aplicativo Android desenvolvido para organizar inspeções de torres, fotografias e relatórios mesmo em locais sem conectividade. O projeto segue em evolução, com uma versão estável já homologada em aparelho físico.
+Aplicativo Android para organizar inspeções de torres, campanhas, registros fotográficos e relatórios, inclusive em locais sem internet. Desenvolvido em Flutter/Dart, com persistência local em SQLite.
 
-## Versão atual
+> **Estado em 10/12/2026:** MVP **1.1.2 (build 4)** homologado no Xiaomi 12; preparação de um **beta fechado com um testador externo em campo**. A validação nesse segundo aparelho ainda não aconteceu.
 
-**FieldScan 1.1.0 (build 2) — etapa 8.4B.1**  
-Homologação concluída em **30/11/2026**, no emulador Pixel 6 e no Xiaomi 12.
+## Por que o FieldScan existe?
 
-## O problema
+Na rotina de inspeção, fotografias de várias torres acabam misturadas em galerias e conversas. Depois é preciso identificar, renomear e organizar os arquivos manualmente. O FieldScan propõe um fluxo contínuo:
 
-Organizar fotografias e registros de várias torres manualmente consome tempo e aumenta o risco de erros. O FieldScan centraliza esse trabalho em um fluxo de vistoria estruturado.
+**Cidade → linha de transmissão → torre → campanha/vistoria → fotos → relatório.**
 
-## Funcionalidades
+O aplicativo não depende de login ou conexão para executar a vistoria.
 
-- Cadastro de cidades, linhas de transmissão e torres.
-- Vistorias com fotografias padronizadas e registro de ocorrências.
-- Organização de campanhas e histórico de inspeções.
-- Painel de acompanhamento com indicadores, atalhos e retomada de vistorias.
-- Avisos de inatividade de campanhas, sem encerramento automático.
-- Relatórios PDF e exportação organizada em ZIP.
-- Backup e restauração local.
-- Temas claro, escuro e automático.
-- Operação offline, sem necessidade de conta ou servidor.
+## Funcionalidades do MVP
+
+- Cadastro e organização de cidades, linhas de transmissão e torres com identificação livre.
+- Campanhas de vistoria, retomada de trabalho e histórico.
+- Três fotografias padrão por vistoria: **base**, **vista para trás** e **vista para frente**.
+- Fotografias extras para ocorrências, como vegetação, erosão e dificuldades de acesso.
+- Painel inicial com indicadores, atalhos e tema **claro / escuro / automático**.
+- Exportação de relatórios **PDF** e pacotes **ZIP** com fotografias.
+- Backup completo e restauração dos dados locais, com confirmação antes de substituir informações.
+- Operação **offline**, sem conta e sem sincronização automática em nuvem.
+
+## Estado atual: 1.1.2+4
+
+A versão 1.1.2 corrigiu uma incompatibilidade na verificação do journal SQLite em aparelhos Android que utilizam **PERSIST**, observada no Xiaomi 12 com HyperOS. Agora a consolidação e a recuperação de transações são delegadas ao próprio SQLite, com proteção para WAL/journal e rollback.
+
+O APK release foi compilado com a assinatura oficial. A atualização foi testada por cima da versão anterior, sem desinstalação. No Xiaomi, um backup de demonstração voltou a exibir vistorias e fotografias, inclusive após fechar e reabrir o aplicativo.
+
+| Verificação | Evidência |
+| --- | --- |
+| Testes automatizados | **757/757 aprovados** (`flutter test --concurrency=1`) |
+| Testes específicos de restauração | **106/106 aprovados** (incluídos na suíte) |
+| Análise estática | `flutter analyze` sem problemas |
+| Migração em emulador | atualização preservou vistorias e fotografias |
+| Restauração no Xiaomi 12 | dados e fotos recuperados; persistência confirmada |
+| Backup pós-migração | cópia do celular e do PC com SHA-256 idêntico |
+
+Resultados de testes locais; não constituem certificação independente nem garantia de ausência de falhas.
+
+## Documentação
+
+- **[Manual do usuário — guia de campo](docs/MANUAL_DO_USUARIO.md)** — primeiro acesso, cadastros, campanhas, fotos, exportação e backup.
+- [História do desenvolvimento](docs/HISTORICO_DO_PROJETO.md) — evolução do conceito ao MVP.
+- [Validação e qualidade](docs/VALIDACAO_E_QUALIDADE.md) — evidências, escopo e limitações dos testes.
+- [Roteiro de teste beta](docs/TESTE_BETA.md) — instruções para o primeiro testador externo.
+- [Privacidade e backups](docs/PRIVACIDADE_E_BACKUP.md) — cuidados com dados locais.
+- [Roadmap](docs/ROADMAP.md) — próximos marcos.
+- [Histórico de versões](CHANGELOG.md) — versões homologadas e correções.
+
+Existe também uma edição **ilustrada em PDF (11 páginas)** do manual, preparada em dezembro/2026. Ela será incorporada ao repositório após a publicação do arquivo binário e conferência final das imagens.
 
 ## Tecnologias
 
-Flutter · Dart · Android · Kotlin · SQLite · Riverpod
+**Flutter · Dart · Android · Kotlin · SQLite (`sqflite`) · Riverpod · testes automatizados Flutter.**
 
-## Qualidade e homologação
+## Distribuição e código
 
-Resultados registrados para a versão **1.1.0+2**, em 30/11/2026:
+Este repositório apresenta o **portfólio e a documentação** do produto. O aplicativo está em teste controlado e **não é um projeto open source**.
 
-| Ambiente | Resultado registrado |
-| --- | --- |
-| Testes automatizados no Windows | 554/554 aprovados |
-| Emulador Android Pixel 6 | 78/78 verificações manuais |
-| Xiaomi 12 | 8/8 verificações da atualização de produção |
+**Não são publicados aqui:** APKs, código-fonte proprietário, bancos de dados, ZIPs de backup, fotos reais de campo, credenciais ou chaves de assinatura. Exemplos e capturas devem ser revisados para evitar exposição de informações de terceiros.
 
-A atualização foi instalada sobre a versão anterior sem desinstalação. Os dados existentes permaneceram acessíveis durante a homologação. Os procedimentos de backup anterior e posterior à atualização também foram validados.
+## Autoria
 
-Esses resultados descrevem os testes executados e não equivalem a uma certificação independente ou garantia de ausência de falhas.
+**Deivid Robinson** — concepção, arquitetura, desenvolvimento, testes e homologação, com apoio de ferramentas de IA.
 
-## Histórico de versões
-
-Veja [CHANGELOG.md](CHANGELOG.md).
-
-## Demonstração
-
-Este repositório é um portfólio do projeto. Capturas de tela e vídeos poderão ser incluídos após revisão, usando **apenas dados fictícios**, sem fotografias reais de campo, informações de clientes ou localização sensível.
-
-O aplicativo ainda não está em distribuição comercial. **APKs, backups, bancos de dados e código-fonte proprietário não são publicados aqui.**
-
-## Autor e contato
-
-Desenvolvido por **Deivid Robinson**, com apoio de ferramentas de IA e validação prática pelo autor.
-
-Contato: [perfil no GitHub](https://github.com/Deividrpsilva).
-
-## Direitos autorais
-
-Copyright © 2026 Deivid Robinson. Todos os direitos reservados sobre os materiais de autoria própria. O FieldScan é um software proprietário; seu código-fonte não é disponibilizado neste repositório. Componentes de terceiros permanecem sujeitos às respectivas licenças.
+Copyright © 2026 Deivid Robinson. Todos os direitos reservados sobre os materiais próprios; componentes de terceiros seguem as respectivas licenças.
