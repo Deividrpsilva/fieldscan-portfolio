@@ -25,6 +25,18 @@ O aplicativo não depende de login ou conexão para executar a vistoria.
 - Backup completo e restauração dos dados locais, com confirmação antes de substituir informações.
 - Operação **offline**, sem conta e sem sincronização automática em nuvem.
 
+## Veja o FieldScan por dentro
+
+<p align="center">
+  <a href="docs/GUIA_VISUAL.md"><img src="docs/assets/painel-inicial.jpg" width="225" alt="Painel de início do FieldScan"></a>
+  &nbsp;
+  <a href="docs/GUIA_VISUAL.md"><img src="docs/assets/vistoria-fotos.jpg" width="225" alt="Tela de vistoria e fotos obrigatórias"></a>
+  &nbsp;
+  <a href="docs/GUIA_VISUAL.md"><img src="docs/assets/zip-pronto.jpg" width="225" alt="Tela de ZIP pronto para exportação"></a>
+</p>
+
+**[Abrir o guia visual completo →](docs/GUIA_VISUAL.md)** — uma visita guiada por **10 capturas extraídas do manual**, mostrando painel, cadastros, campanhas, fotografias, histórico, exportação, backup e restauração. Algumas telas representam versões anteriores, identificadas no guia.
+
 ## Estado atual: 1.1.2+4
 
 A versão 1.1.2 corrigiu uma incompatibilidade na verificação do journal SQLite em aparelhos Android que utilizam **PERSIST**, observada no Xiaomi 12 com HyperOS. Agora a consolidação e a recuperação de transações são delegadas ao próprio SQLite, com proteção para WAL/journal e rollback.
@@ -44,6 +56,7 @@ Resultados de testes locais; não constituem certificação independente nem gar
 
 ## Documentação
 
+- **[Guia visual do aplicativo](docs/GUIA_VISUAL.md)** — 10 capturas reais das telas, com explicação de cada etapa.
 - **[Manual do usuário — guia de campo](docs/MANUAL_DO_USUARIO.md)** — primeiro acesso, cadastros, campanhas, fotos, exportação e backup.
 - **[Estado atual do projeto](docs/STATUS_ATUAL.md)** — versão 1.1.2+4, validação e fase do beta fechado.
 - [Evolução por etapas](docs/EVOLUCAO_POR_ETAPAS.md) — entregas da primeira versão até a correção mais recente.
@@ -55,7 +68,7 @@ Resultados de testes locais; não constituem certificação independente nem gar
 - [Roadmap](docs/ROADMAP.md) — próximos marcos.
 - [Histórico de versões](CHANGELOG.md) — versões homologadas e correções.
 
-Existe também uma edição **ilustrada em PDF (11 páginas)** do manual, preparada em dezembro/2026. Ela será incorporada ao repositório após a publicação do arquivo binário e conferência final das imagens.
+O manual também possui uma edição **ilustrada em PDF (11 páginas)**, preparada em dezembro/2026. As capturas já estão disponíveis no [guia visual](docs/GUIA_VISUAL.md); o PDF em si ainda não está publicado neste repositório.
 
 ## Tecnologias
 
