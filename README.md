@@ -1,87 +1,80 @@
 # FieldScan
 
-**Sistema de vistorias de campo offline para linhas de transmissão de energia.**
+**Vistorias offline de torres de transmissão para Android**
 
-Aplicativo Android para organizar inspeções de torres, campanhas, registros fotográficos e relatórios, inclusive em locais sem internet. Desenvolvido em Flutter/Dart, com persistência local em SQLite.
+O FieldScan mantém as fotos de cada torre junto da vistoria que as originou. A equipe pode interromper o trabalho, voltar ao ponto em que parou e entregar os relatórios da campanha sem precisar separar as imagens na galeria do celular.
 
-> **Estado em 10/12/2026:** MVP **1.1.2 (build 4)** homologado no Xiaomi 12; preparação de um **beta fechado com um testador externo em campo**. A validação nesse segundo aparelho ainda não aconteceu.
+**MVP 1.1.2 · build 4** — Validado no Xiaomi 12. Beta fechado de campo em preparação, conforme o [registro de 10/12/2026](docs/STATUS_ATUAL.md).
 
-## Por que o FieldScan existe?
-
-Na rotina de inspeção, fotografias de várias torres acabam misturadas em galerias e conversas. Depois é preciso identificar, renomear e organizar os arquivos manualmente. O FieldScan propõe um fluxo contínuo:
-
-**Cidade → linha de transmissão → torre → campanha/vistoria → fotos → relatório.**
-
-O aplicativo não depende de login ou conexão para executar a vistoria.
-
-## Funcionalidades do MVP
-
-- Cadastro e organização de cidades, linhas de transmissão e torres com identificação livre.
-- Campanhas de vistoria, retomada de trabalho e histórico.
-- Três fotografias padrão por vistoria: **base**, **vista para trás** e **vista para frente**.
-- Fotografias extras para ocorrências, como vegetação, erosão e dificuldades de acesso.
-- Painel inicial com indicadores, atalhos e tema **claro / escuro / automático**.
-- Exportação de relatórios **PDF** e pacotes **ZIP** com fotografias.
-- Backup completo e restauração dos dados locais, com confirmação antes de substituir informações.
-- Operação **offline**, sem conta e sem sincronização automática em nuvem.
-
-## Veja o FieldScan por dentro
+[Guia com 10 telas](docs/GUIA_VISUAL.md) · [Manual de campo](docs/MANUAL_DO_USUARIO.md) · [Arquitetura](docs/ARQUITETURA_E_DECISOES.md) · [Validação](docs/VALIDACAO_E_QUALIDADE.md)
 
 <p align="center">
-  <a href="docs/GUIA_VISUAL.md"><img src="docs/assets/painel-inicial.jpg" width="225" alt="Painel de início do FieldScan"></a>
-  &nbsp;
-  <a href="docs/GUIA_VISUAL.md"><img src="docs/assets/vistoria-fotos.jpg" width="225" alt="Tela de vistoria e fotos obrigatórias"></a>
-  &nbsp;
-  <a href="docs/GUIA_VISUAL.md"><img src="docs/assets/zip-pronto.jpg" width="225" alt="Tela de ZIP pronto para exportação"></a>
+  <img src="docs/assets/painel-inicial.jpg" width="220" alt="Painel com a vistoria da torre T-24A disponível para retomada">
+  <img src="docs/assets/vistoria-fotos.jpg" width="220" alt="Vistoria com as três fotos obrigatórias e uma ocorrência">
+  <img src="docs/assets/zip-pronto.jpg" width="220" alt="Pacote de relatórios pronto para salvar ou compartilhar">
 </p>
 
-**[Abrir o guia visual completo →](docs/GUIA_VISUAL.md)** — uma visita guiada por **10 capturas extraídas do manual**, mostrando painel, cadastros, campanhas, fotografias, histórico, exportação, backup e restauração. Algumas telas representam versões anteriores, identificadas no guia.
+*Da esquerda para a direita, painel inicial, registro fotográfico e entrega do ZIP. As capturas do manual usam dados de teste. A tela de vistoria é de uma versão anterior.*
 
-## Estado atual: 1.1.2+4
+## Da campanha à vistoria
 
-A versão 1.1.2 corrigiu uma incompatibilidade na verificação do journal SQLite em aparelhos Android que utilizam **PERSIST**, observada no Xiaomi 12 com HyperOS. Agora a consolidação e a recuperação de transações são delegadas ao próprio SQLite, com proteção para WAL/journal e rollback.
+A **torre** identifica a estrutura. A **vistoria** registra uma visita. A **campanha** reúne as vistorias de um período ou trabalho. Assim, a equipe pode retornar à mesma torre sem perder o histórico da visita anterior.
 
-O APK release foi compilado com a assinatura oficial. A atualização foi testada por cima da versão anterior, sem desinstalação. No Xiaomi, um backup de demonstração voltou a exibir vistorias e fotografias, inclusive após fechar e reabrir o aplicativo.
+1. **Preparar a visita.** Em **Cidades e campanhas**, selecione a cidade e escolha uma campanha aberta ou crie uma nova. Localize a torre pela linha de transmissão. Um exemplo do manual é **Canoas → LT 230 kV → T-24A**.
+2. **Fotografar.** Registre a **base da torre**, a **vista para trás** e a **vista para frente**. Acrescente fotos de ocorrências como erosão, vegetação ou acesso prejudicado.
+3. **Retomar e conferir.** Se precisar parar, use **Continuar vistoria** para recuperar o registro e as fotos salvas. Confira a nitidez das imagens e a identificação da torre antes de concluir.
+4. **Revisar o histórico.** Consulte as visitas concluídas e abra uma nova vistoria a cada retorno. Concluir uma vistoria mantém a campanha aberta. O encerramento da campanha é manual.
 
-| Verificação | Evidência |
+<p align="center">
+  <img src="docs/assets/campanha.jpg" width="240" alt="Campanha aberta com alerta de inatividade e botão para encerramento manual">
+  <img src="docs/assets/conclusao.jpg" width="240" alt="Vistorias concluídas em diferentes torres da mesma campanha">
+</p>
+
+*Uma campanha pode continuar aberta mesmo com todas as vistorias concluídas. O aviso de inatividade permite revisar essa decisão.*
+
+## Entrega dos relatórios
+
+Em **Exportar relatórios**, o operador confere o conteúdo antes de tocar em **Gerar ZIP**. Depois, pode salvar o pacote no aparelho ou compartilhá-lo.
+
+<p align="center">
+  <img src="docs/assets/exportacao.jpg" width="245" alt="Confirmação de exportação com uma vistoria concluída e outra em andamento">
+</p>
+
+**Como ler a confirmação acima** — A campanha tem duas vistorias. A concluída entra no ZIP com relatório individual e três fotos. A vistoria em andamento aparece apenas no relatório geral da campanha. A exportação mantém os registros no aplicativo.
+
+## Trabalho offline e recuperação
+
+O aplicativo funciona sem login e sem internet. Cadastros e vistorias ficam no SQLite local, e as fotos permanecem no aparelho. Não há sincronização automática com a nuvem.
+
+| Objetivo | Arquivo | Uso |
+| --- | --- | --- |
+| Entregar a inspeção | ZIP de exportação | Reúne relatórios PDF e fotografias para a equipe. |
+| Recuperar o aplicativo | ZIP de backup completo | Preserva cadastros, vistorias e fotos para restauração. |
+
+**O backup não tem senha.** Guarde uma cópia em local seguro fora do celular antes de limpar os dados ou desinstalar o app. A restauração mostra uma prévia e exige confirmação porque substitui os dados atuais. [Cuidados com privacidade e backup](docs/PRIVACIDADE_E_BACKUP.md)
+
+## Engenharia e estágio do projeto
+
+O aplicativo usa **Flutter e Dart** na interface, **Riverpod** no gerenciamento de estado, **SQLite** via `sqflite` na persistência e **Kotlin** nas integrações nativas do Android.
+
+Na versão **1.1.2+4**, o trabalho se concentrou na restauração de backups. No Xiaomi 12 com HyperOS, o SQLite mantinha o arquivo de journal no modo `PERSIST`. A correção passou a delegar ao SQLite a consolidação das transações. Após restaurar o backup de demonstração, foi possível confirmar que as vistorias e as fotos continuavam disponíveis ao reabrir o aplicativo.
+
+| Verificação documentada | Resultado |
 | --- | --- |
-| Testes automatizados | **757/757 aprovados** (`flutter test --concurrency=1`) |
-| Testes específicos de restauração | **106/106 aprovados** (incluídos na suíte) |
+| Testes automatizados | 757 de 757 aprovados, incluindo 106 de restauração |
 | Análise estática | `flutter analyze` sem problemas |
-| Migração em emulador | atualização preservou vistorias e fotografias |
-| Restauração no Xiaomi 12 | dados e fotos recuperados; persistência confirmada |
-| Backup pós-migração | cópia do celular e do PC com SHA-256 idêntico |
+| Atualização no emulador | Vistorias e fotos preservadas |
+| Xiaomi 12 | Atualização sem desinstalar e restauração verificadas |
+| Teste externo em outro Android | Pendente na última atualização documentada |
 
-Resultados de testes locais; não constituem certificação independente nem garantia de ausência de falhas.
+O próximo passo é avaliar câmera, retomada, exportação e recuperação em campo com um testador convidado. [Roteiro do beta fechado](docs/TESTE_BETA.md) · [Próximas etapas](docs/ROADMAP.md)
 
-## Documentação
+## Evolução e autoria
 
-- **[Guia visual do aplicativo](docs/GUIA_VISUAL.md)** — 10 capturas reais das telas, com explicação de cada etapa.
-- **[Manual do usuário — guia de campo](docs/MANUAL_DO_USUARIO.md)** — primeiro acesso, cadastros, campanhas, fotos, exportação e backup.
-- **[Estado atual do projeto](docs/STATUS_ATUAL.md)** — versão 1.1.2+4, validação e fase do beta fechado.
-- [Evolução por etapas](docs/EVOLUCAO_POR_ETAPAS.md) — entregas da primeira versão até a correção mais recente.
-- [Arquitetura e decisões técnicas](docs/ARQUITETURA_E_DECISOES.md) — visão do fluxo offline e escolhas de engenharia.
-- [História do desenvolvimento](docs/HISTORICO_DO_PROJETO.md) — evolução do conceito ao MVP.
-- [Validação e qualidade](docs/VALIDACAO_E_QUALIDADE.md) — evidências, escopo e limitações dos testes.
-- [Roteiro de teste beta](docs/TESTE_BETA.md) — instruções para o primeiro testador externo.
-- [Privacidade e backups](docs/PRIVACIDADE_E_BACKUP.md) — cuidados com dados locais.
-- [Roadmap](docs/ROADMAP.md) — próximos marcos.
-- [Histórico de versões](CHANGELOG.md) — versões homologadas e correções.
+[História do projeto](docs/HISTORICO_DO_PROJETO.md) · [Entregas por etapa](docs/EVOLUCAO_POR_ETAPAS.md) · [Histórico de versões](CHANGELOG.md)
 
-O manual também possui uma edição **ilustrada em PDF (11 páginas)**, preparada em dezembro/2026. As capturas já estão disponíveis no [guia visual](docs/GUIA_VISUAL.md); o PDF em si ainda não está publicado neste repositório.
+**Deivid Robinson** — concepção, arquitetura, desenvolvimento, testes e validação, com apoio de ferramentas de IA.
 
-## Tecnologias
+Este repositório reúne a documentação pública do FieldScan. O código-fonte é proprietário e a distribuição do APK é privada.
 
-**Flutter · Dart · Android · Kotlin · SQLite (`sqflite`) · Riverpod · testes automatizados Flutter.**
-
-## Distribuição e código
-
-Este repositório apresenta o **portfólio e a documentação** do produto. O aplicativo está em teste controlado e **não é um projeto open source**.
-
-**Não são publicados aqui:** APKs, código-fonte proprietário, bancos de dados, ZIPs de backup, fotos reais de campo, credenciais ou chaves de assinatura. Exemplos e capturas devem ser revisados para evitar exposição de informações de terceiros.
-
-## Autoria
-
-**Deivid Robinson** — concepção, arquitetura, desenvolvimento, testes e homologação, com apoio de ferramentas de IA.
-
-Copyright © 2026 Deivid Robinson. Todos os direitos reservados sobre os materiais próprios; componentes de terceiros seguem as respectivas licenças.
+© 2026 Deivid Robinson. Todos os direitos reservados sobre os materiais próprios. Componentes de terceiros seguem suas respectivas licenças.
