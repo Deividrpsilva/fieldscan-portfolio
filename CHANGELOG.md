@@ -2,6 +2,26 @@
 
 Marcos registrados do aplicativo **FieldScan**, um projeto proprietário apresentado aqui apenas como portfólio. Não são publicados código-fonte, APKs ou dados reais de vistoria.
 
+## [2.0 — prévia] — 23/12/2026
+
+**Situação:** funções concluídas, em avaliação num aplicativo de teste separado. Não substitui a 1.1.2+4. [Ver tela por tela](docs/VERSAO_2_0.md)
+
+### Novidades
+- Vistorias de qualquer tipo, com modelos montados no próprio aplicativo.
+- Projetos com cliente, local, período, vistorias previstas e anexos.
+- Fotos com legenda, data, hora e local opcional.
+- Laudo, recomendações, conclusão técnica, responsável e assinatura.
+- Relatório PDF numerado, com sumário, índice de fotos e marca da empresa.
+- Revisões, relatório comparativo e conferência por QR sem internet.
+- Painel de acompanhamento com gráfico e filtros.
+- Backup e restauração dos dados da 2.0.
+- Nova identidade visual, com o símbolo F e cantos de leitura.
+
+### Validação
+- **1.243/1.243 testes automatizados aprovados**; `flutter analyze` sem problemas.
+- Fluxos conferidos em emulador; PDF, envio, carimbo das fotos e identidade conferidos no Xiaomi 12.
+- Pendentes: leitura do QR com câmera real e endereço no carimbo das fotos.
+
 ## [1.1.2+4] — 09/12/2026
 
 **Situação:** release homologado no Xiaomi 12; preparação do beta fechado com testador externo.

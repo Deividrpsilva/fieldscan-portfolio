@@ -11,6 +11,13 @@ O FieldScan é um aplicativo **offline**. No MVP, as informações de cidades, l
 - O ZIP de backup **não possui senha**. Deve ser guardado em local seguro e compartilhado apenas com pessoas autorizadas.
 - Antes de trocar de celular, gere e copie um backup completo para outro local.
 
+## O que muda na prévia 2.0
+
+- **Local nas fotos:** é opcional e pede permissão. Quando ligado, fica escrito na imagem e nos dados internos da foto. Quem recebe a foto ou o PDF vê o local.
+- **Endereço:** para obtê-lo, as coordenadas são enviadas ao serviço de mapas do Android. O aplicativo avisa antes.
+- **Anexos do projeto** entram no backup, que continua **sem senha**.
+- **Logo e dados da empresa** usados no relatório não entram no backup.
+
 ## Política deste repositório público
 
 Não colocar em commits, issues, screenshots ou discussões públicas:

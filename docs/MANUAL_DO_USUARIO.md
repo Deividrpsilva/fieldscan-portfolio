@@ -1,5 +1,7 @@
 # Manual do usuário — FieldScan 1.1.2 (build 4)
 
+> Este documento é da versão estável **1.1.2**. Para a nova versão, veja a [prévia 2.0](VERSAO_2_0.md).
+
 **Guia rápido para teste beta fechado em campo** · Atualizado em dezembro/2026.
 
 Este guia acompanha o **manual ilustrado em PDF, de 11 páginas**, produzido para o primeiro testador externo. Esta versão em Markdown pode ser lida diretamente no GitHub. As capturas do PDF incluem algumas telas de versões anteriores (TorreCheck), identificadas como tal: os conceitos e fluxos foram preservados, mas nomes e detalhes visuais podem variar.
