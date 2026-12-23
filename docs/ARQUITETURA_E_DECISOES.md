@@ -41,6 +41,26 @@ flowchart TD
 | Backup e restauração com confirmação | Reduzir perda acidental de dados | Restauração pode substituir informações existentes |
 | Regressão automatizada | Manter confiabilidade entre versões | Testes de software não dispensam validação em campo |
 
+## Prévia 2.0
+
+```mermaid
+flowchart TD
+    M["Modelo de vistoria"] --> V["Vistoria"]
+    P["Projeto"] --> V
+    V --> F["Fotos, laudo e assinatura"]
+    F --> R["Relatório PDF numerado"]
+    R --> X["Revisões e comparativo"]
+    R --> Q["Conferência por QR no aplicativo"]
+```
+
+| Decisão | Motivação | Consequência |
+| --- | --- | --- |
+| Dados da 2.0 separados dos de torres | Evoluir sem arriscar vistorias existentes | Os dois módulos convivem; a migração fica para depois |
+| Modelo publicado não muda | Preservar o sentido das vistorias antigas | Alterar gera uma nova versão |
+| Revisão mantém o número | Corrigir sem apagar o que foi emitido | Cada emissão fica no histórico |
+| Conferência por QR sem servidor | Manter o funcionamento offline | Só confere quem tem a vistoria no aparelho |
+| Local nas fotos é opcional | Privacidade | Sem permissão ou sinal, a foto é guardada sem local |
+
 ## Correção de restauração: SQLite PERSIST
 
 **Problema:** uma instalação em Android deixou um arquivo de journal do SQLite não vazio, mas sem transação ativa. A versão antiga tratou sua existência/tamanho como erro e bloqueou a restauração.

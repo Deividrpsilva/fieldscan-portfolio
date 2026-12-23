@@ -1,5 +1,7 @@
 # FieldScan — Conheça o aplicativo por dentro
 
+> Este documento é da versão estável **1.1.2**. Para a nova versão, veja a [prévia 2.0](VERSAO_2_0.md).
+
 **Guia visual do FieldScan 1.1.2 (build 4)** · Android · atualização: 10/12/2026
 
 > **MVP validado no Xiaomi 12.** O aplicativo está em preparação para um **beta fechado com testador externo**. As imagens foram extraídas do [manual ilustrado de 11 páginas](MANUAL_DO_USUARIO.md) e incluem telas capturadas durante testes. Algumas capturas usam o nome antigo **TorreCheck** ou pertencem a versões anteriores, conforme indicado no manual original. Elas exemplificam o fluxo; podem não refletir cada detalhe da interface 1.1.2.

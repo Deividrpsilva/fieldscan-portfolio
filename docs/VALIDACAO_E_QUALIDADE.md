@@ -1,6 +1,6 @@
 # Validação e qualidade — FieldScan
 
-**Versão avaliada:** 1.1.2 (build 4) · **Data de referência:** 09/12/2026.
+**Versão avaliada:** 1.1.2 (build 4) · **Data de referência:** 09/12/2026. A prévia 2.0 tem uma [seção própria](#prévia-20).
 
 ## Evidências verificadas
 
@@ -37,6 +37,19 @@ A versão 1.1.2 introduziu um processo de consolidação feito pelo SQLite. A re
 A restauração no Xiaomi 12 recuperou um conjunto de demonstração com **2 cidades, 2 linhas, 6 torres, 2 campanhas, 6 vistorias e 21 fotografias**. Foram verificados acesso às fotografias e persistência após reiniciar o aplicativo.
 
 O novo ZIP de backup foi transferido ao computador com **SHA-256 idêntico** ao arquivo original. Isso comprova integridade da cópia; não é uma garantia absoluta contra falhas futuras.
+
+## Prévia 2.0
+
+Referência: 23/12/2026.
+
+| Área | Resultado | Escopo |
+| --- | --- | --- |
+| Suíte automatizada | **1.243/1.243 aprovados** | Inclui os testes do módulo de torres |
+| Análise estática | Sem problemas | `flutter analyze` |
+| Emulador | Fluxos principais, backup e restauração | Dados fictícios |
+| Xiaomi 12 | PDF, envio, carimbo das fotos e identidade | Atualização sem desinstalar |
+
+Pendentes: leitura do QR com câmera real e endereço no carimbo das fotos.
 
 ## Limitações e escopo
 

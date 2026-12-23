@@ -1,10 +1,25 @@
 # Estado atual do FieldScan
 
-**Referência:** 10 de dezembro de 2026  
-**Versão do aplicativo:** `1.1.2+4` (Android)  
-**Fase:** MVP homologado no ambiente de desenvolvimento e **preparação do beta fechado de campo**.
+**Referência:** 23 de dezembro de 2026  
+**Versão estável:** `1.1.2+4` (Android), homologada no ambiente de desenvolvimento  
+**Em avaliação:** [prévia 2.0](VERSAO_2_0.md), num aplicativo de teste separado
 
 > Esta página registra o que já foi verificado e o que ainda precisa de validação. "Homologado" aqui não significa compatibilidade universal ou certificação externa.
+
+## Prévia 2.0
+
+As funções planejadas estão prontas: modelos, projetos, relatório PDF, revisões, comparativo, conferência por QR, painel e nova identidade visual.
+
+| Evidência | Resultado | Limite da evidência |
+| --- | --- | --- |
+| Suíte automatizada | **1.243/1.243** aprovados em 23/12/2026 | Execução local do projeto |
+| Análise estática | `flutter analyze` sem problemas | Não substitui uso real |
+| Emulador Android | Fluxos principais conferidos | Ambiente simulado, dados fictícios |
+| Xiaomi 12 | PDF, envio, carimbo das fotos e identidade conferidos | Um modelo físico |
+
+**Falta conferir:** leitura do QR com câmera real e endereço no carimbo das fotos. A versão oficial 2.0 ainda não foi gerada.
+
+As seções a seguir descrevem a versão estável **1.1.2+4**.
 
 ## Resumo do produto
 
@@ -60,4 +75,4 @@ Consultar [plano do teste beta](TESTE_BETA.md) e [roadmap](ROADMAP.md).
 - Exportação de relatório não substitui backup completo.
 - Código-fonte, APK, bancos SQLite, chaves, dados reais de vistorias e backups **não são públicos**.
 
-**Nota:** esta página descreve a situação conhecida em 10/12/2026 e deve ser revisada a cada rodada de teste.
+**Nota:** as informações da 1.1.2+4 são as registradas em 10/12/2026, e as da 2.0, em 23/12/2026. Esta página deve ser revisada a cada rodada de teste.

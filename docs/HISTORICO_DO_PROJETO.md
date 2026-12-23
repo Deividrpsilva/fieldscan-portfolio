@@ -41,7 +41,13 @@ A correção **1.1.2+4** passou a delegar recuperação e consolidação ao SQLi
 - No Xiaomi físico, backup restaurado e fotos verificadas após fechar e reabrir o aplicativo.
 - Backup pós-migração salvo no computador, com SHA-256 idêntico ao arquivo do telefone.
 
-## Fase atual — beta fechado
+## Dezembro/2026 — De torres para qualquer vistoria
+
+O problema que deu origem ao FieldScan, fotos soltas e relatórios montados à mão, existe em outros tipos de vistoria. A **2.0** separou o fluxo da ideia de linha de energia: a equipe cria o modelo, organiza por projeto e entrega um relatório numerado. As torres continuam em área própria.
+
+O símbolo com a torre deixou de representar o produto e deu lugar a um **F com cantos de leitura**. A [prévia 2.0](VERSAO_2_0.md) está em avaliação.
+
+## Beta fechado da 1.1.2
 
 A versão **1.1.2+4** foi homologada **para o ambiente já testado**. A próxima etapa é colocar o aplicativo com um usuário externo em vistoria real, com acompanhamento e coleta estruturada de feedback.
 

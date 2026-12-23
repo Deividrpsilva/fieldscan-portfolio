@@ -1,6 +1,6 @@
 # Roadmap — FieldScan
 
-Situação em **10/12/2026**. Este roteiro indica próximos passos planejados, não funcionalidades já entregues.
+Situação em **23/12/2026**. Este roteiro indica próximos passos planejados, não funcionalidades já entregues.
 
 ## Concluído — MVP 1.1.2+4
 
@@ -11,7 +11,20 @@ Situação em **10/12/2026**. Este roteiro indica próximos passos planejados, n
 - Correção de compatibilidade do journal SQLite com validação no Xiaomi 12.
 - APK release assinado e backup pós-migração validado.
 
-## Em preparação — beta externo
+## Concluído — funções da prévia 2.0
+
+- Modelos de vistoria, projetos e anexos.
+- Relatório PDF numerado, com laudo, assinatura e marca da empresa.
+- Revisões, comparativo e conferência por QR.
+- Painel de acompanhamento e nova identidade visual.
+
+## Agora — avaliação da 2.0
+
+- Conferir o QR com câmera real e o endereço no carimbo das fotos.
+- Ajustar o que o uso mostrar.
+- Preparar a versão oficial 2.0.
+
+## Em preparação — beta externo da 1.1.2
 
 - Entrega privada do APK e do manual.
 - Teste de instalação em outro Android.
@@ -28,6 +41,7 @@ Situação em **10/12/2026**. Este roteiro indica próximos passos planejados, n
 
 ## Possibilidades futuras (não assumidas como compromisso)
 
+- Levar as vistorias de torres da 1.x para o formato da 2.0.
 - Empacotamento para distribuição mais ampla e eventual publicação em loja.
 - Testes em mais tamanhos de tela e versões do Android.
 - Recursos adicionais que se provarem necessários no uso real.

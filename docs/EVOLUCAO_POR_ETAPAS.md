@@ -1,6 +1,6 @@
 # Linha do tempo de desenvolvimento — FieldScan
 
-Registro resumido da evolução do antigo **TorreCheck** até o **FieldScan 1.1.2+4**. Os resultados foram obtidos em testes locais, em emulador e, quando indicado, em dispositivo físico. Não representam auditoria independente.
+Registro resumido da evolução do antigo **TorreCheck** até a **prévia 2.0**. Os resultados foram obtidos em testes locais, em emulador e, quando indicado, em dispositivo físico. Não representam auditoria independente.
 
 | Período / etapa | Entrega principal | Situação registrada |
 | --- | --- | --- |
@@ -16,6 +16,10 @@ Registro resumido da evolução do antigo **TorreCheck** até o **FieldScan 1.1.
 | 27–30/11 · Etapa 8.4B.1 | Dashboard, indicadores, atalhos e ajustes de navegação | 554 testes; validação em emulador e aparelho |
 | 08/12 · 1.1.1+3 | APK release assinado e testes de atualização | Defeito de journal identificado em migração real |
 | 09/12 · 1.1.2+4 | Correção da restauração SQLite PERSIST, rollback e revalidação | 757 testes; 106 de restauração; Xiaomi 12 validado |
+| 17–18/12 · Prévia 2.0 | Modelos, projetos, tela inicial nova e backup da 2.0 | 918 testes; emulador |
+| 21/12 · Prévia 2.0 | Laudo, assinatura, PDF, envio e data/local nas fotos | 1.007 testes; conferido no Xiaomi 12 |
+| 22/12 · Prévia 2.0 | Numeração, painel, anexos, revisões, comparativo e QR | 1.228 testes; emulador |
+| 23/12 · Prévia 2.0 | Nova identidade visual | 1.243 testes; conferida no Xiaomi 12 |
 | A partir de 10/12 · Beta externo | Testar o aplicativo com um vistoriador convidado em outro Android | **Em preparação, ainda não concluído** |
 
 ## Decisões de produto que permaneceram
